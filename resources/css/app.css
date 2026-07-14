@@ -1,0 +1,573 @@
+/* ============================================
+   CANDYCONTROL - SISTEMA CONFITERO
+   Hoja de Estilos Principal
+   ============================================ */
+
+/* --- GOOGLE FONTS --- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Lilita+One&display=swap");
+
+/* --- VARIABLES CSS --- */
+:root {
+    /* Colores principales */
+    --candy-pink: #f43f5e;
+    --candy-pink-dark: #e11d48;
+    --candy-amber: #f59e0b;
+    --candy-amber-dark: #d97706;
+    --candy-mint: #10b981;
+    --candy-purple: #8b5cf6;
+    --candy-blue: #3b82f6;
+
+    /* Colores de texto */
+    --text-primary: #1f2937;
+    --text-secondary: #4b5563;
+    --text-tertiary: #6b7280;
+    --text-light: #9ca3af;
+
+    /* Fondos */
+    --bg-pink-light: #fce7f3;
+    --bg-mint-light: #d1fae5;
+    --bg-amber-light: #fef3c7;
+    --bg-purple-light: #ede9fe;
+    --bg-blue-light: #dbeafe;
+}
+
+/* --- RESET Y ESTILOS BASE --- */
+* {
+    font-family: "Inter", sans-serif;
+}
+
+.font-sweet {
+    font-family: "Lilita One", cursive !important;
+    letter-spacing: 0.02em;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================
+   CLASES DE TEXTO PERSONALIZADAS
+   ============================================ */
+.text-candy-primary {
+    color: var(--text-primary) !important;
+}
+
+.text-candy-secondary {
+    color: var(--text-secondary) !important;
+}
+
+.text-candy-tertiary {
+    color: var(--text-tertiary) !important;
+}
+
+.text-candy-light {
+    color: var(--text-light) !important;
+}
+
+.text-candy-pink {
+    color: var(--candy-pink) !important;
+}
+
+.text-candy-amber {
+    color: var(--candy-amber) !important;
+}
+
+.text-candy-mint {
+    color: var(--candy-mint) !important;
+}
+
+.text-candy-purple {
+    color: var(--candy-purple) !important;
+}
+
+.text-candy-blue {
+    color: var(--candy-blue) !important;
+}
+
+/* ============================================
+   BOTONES CANDY
+   ============================================ */
+.btn-candy-primary {
+    background: linear-gradient(45deg, var(--candy-pink), var(--candy-amber)) !important;
+    border: none !important;
+    color: white !important;
+    font-family: "Lilita One", cursive !important;
+    font-size: 1.1rem !important;
+    letter-spacing: 0.05em !important;
+    border-radius: 1rem !important;
+    padding: 0.875rem 2rem !important;
+    box-shadow: 0 10px 25px -10px rgba(244, 63, 94, 0.4) !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-candy-primary:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 20px 40px -15px rgba(244, 63, 94, 0.5) !important;
+    background: linear-gradient(45deg, var(--candy-pink-dark), var(--candy-amber-dark)) !important;
+    color: white !important;
+}
+
+.btn-candy-primary:active {
+    transform: translateY(0) !important;
+}
+
+.btn-candy-outline {
+    background: transparent !important;
+    border: 2px solid var(--candy-pink) !important;
+    color: var(--candy-pink) !important;
+    font-family: "Lilita One", cursive !important;
+    font-size: 1.1rem !important;
+    letter-spacing: 0.05em !important;
+    border-radius: 1rem !important;
+    padding: 0.875rem 2rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-candy-outline:hover {
+    background: var(--candy-pink) !important;
+    color: white !important;
+    transform: translateY(-3px) !important;
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+.navbar-candy {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border-bottom: 2px solid rgba(251, 182, 206, 0.3);
+    padding: 1rem 0;
+    transition: all 0.3s ease;
+}
+
+.navbar-candy.scrolled {
+    box-shadow: 0 10px 30px -10px rgba(244, 63, 94, 0.15);
+}
+
+.nav-link-candy {
+    color: var(--text-secondary) !important;
+    font-weight: 600 !important;
+    transition: all 0.3s ease;
+}
+
+.nav-link-candy:hover {
+    color: var(--candy-pink) !important;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero-section {
+    background: linear-gradient(135deg, #fde6f1 0%, #e3fdf5 50%, #fff5e6 100%);
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(251, 182, 206, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(167, 243, 208, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(253, 230, 138, 0.1) 0%, transparent 50%);
+    animation: floatBackground 20s ease-in-out infinite;
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    line-height: 1.7;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+}
+
+/* ============================================
+   FEATURE CARDS
+   ============================================ */
+.feature-card {
+    background: white;
+    border-radius: 1.5rem;
+    border: 2px solid rgba(251, 182, 206, 0.2);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px -15px rgba(244, 63, 94, 0.2);
+    border-color: rgba(251, 182, 206, 0.5);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.feature-card h4 {
+    color: var(--text-primary);
+}
+
+.feature-card p,
+.feature-card ul li {
+    color: var(--text-tertiary);
+}
+
+/* ============================================
+   ESTADÍSTICAS
+   ============================================ */
+.stat-number {
+    font-family: "Lilita One", cursive;
+    font-size: 3rem;
+    background: linear-gradient(45deg, var(--candy-pink), var(--candy-amber));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    color: var(--text-tertiary);
+    font-weight: 600;
+}
+
+/* ============================================
+   PRICING CARDS
+   ============================================ */
+.pricing-card {
+    background: white;
+    border-radius: 2rem;
+    border: 2px solid rgba(251, 182, 206, 0.2);
+    padding: 2.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.pricing-card.popular {
+    border-color: var(--candy-pink);
+    box-shadow: 0 20px 40px -15px rgba(244, 63, 94, 0.3);
+    transform: scale(1.05);
+}
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+}
+
+.pricing-card.popular:hover {
+    transform: scale(1.05) translateY(-10px);
+}
+
+.badge-popular {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(45deg, var(--candy-pink), var(--candy-amber));
+    color: white;
+    font-family: "Lilita One", cursive;
+    padding: 0.5rem 2rem;
+    border-radius: 2rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.pricing-card h4 {
+    color: var(--text-primary);
+}
+
+.pricing-card ul li {
+    color: var(--text-tertiary);
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge-feature {
+    background: linear-gradient(45deg, var(--bg-amber-light), var(--bg-pink-light)) !important;
+    color: var(--candy-amber-dark) !important;
+    font-weight: 700 !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: 2rem !important;
+    font-size: 0.85rem !important;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer-candy {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    color: white;
+}
+
+.footer-link {
+    color: #9ca3af !important;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-link:hover {
+    color: var(--candy-pink) !important;
+}
+
+.footer-text {
+    color: #d1d5db;
+}
+
+/* ============================================
+   ANIMACIONES
+   ============================================ */
+@keyframes floatBackground {
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    33% {
+        transform: translate(-1%, 1%) rotate(1deg);
+    }
+    66% {
+        transform: translate(1%, -1%) rotate(-1deg);
+    }
+}
+
+.candy-float {
+    animation: candyFloat 6s ease-in-out infinite;
+}
+
+@keyframes candyFloat {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.candy-spin {
+    animation: candySpin 20s linear infinite;
+}
+
+@keyframes candySpin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Animación fade in */
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   AUTENTICACIÓN (LOGIN/REGISTER)
+   ============================================ */
+.auth-background {
+    background: linear-gradient(135deg, #fde6f1 0%, #e3fdf5 50%, #fff5e6 100%);
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+.auth-background::before {
+    content: "";
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(251, 182, 206, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(167, 243, 208, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(253, 230, 138, 0.15) 0%, transparent 50%);
+    animation: floatBackground 20s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(251, 182, 206, 0.3) !important;
+    border-radius: 1.5rem !important;
+    box-shadow: 0 20px 60px -20px rgba(244, 63, 94, 0.2) !important;
+    position: relative;
+    z-index: 1;
+}
+
+.logo-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, var(--candy-pink), var(--candy-amber));
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 10px 25px -5px rgba(244, 63, 94, 0.3);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Inputs personalizados para autenticación */
+.auth-card .form-control:focus {
+    border-color: var(--candy-pink) !important;
+    box-shadow: 0 0 0 0.25rem rgba(244, 63, 94, 0.15) !important;
+}
+
+.auth-card .input-group-text {
+    background-color: #f8fafc !important;
+    border-color: #fce7f3 !important;
+}
+
+.auth-card .form-control {
+    border-color: #fce7f3 !important;
+    background-color: #f8fafc !important;
+    border-radius: 0.75rem !important;
+    padding: 0.75rem 1rem !important;
+    font-weight: 500 !important;
+}
+
+.auth-card .form-control:hover {
+    border-color: var(--candy-pink) !important;
+}
+
+/* Checkbox personalizado */
+.auth-card .form-check-input:checked {
+    background-color: var(--candy-pink) !important;
+    border-color: var(--candy-pink) !important;
+}
+
+.auth-card .form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(244, 63, 94, 0.15) !important;
+}
+
+/* Links en autenticación */
+.link-candy {
+    color: var(--candy-pink) !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.link-candy:hover {
+    color: var(--candy-pink-dark) !important;
+    text-decoration: underline !important;
+}
+
+/* ============================================
+   DULCES FLOTANTES DECORATIVOS
+   ============================================ */
+.floating-candy {
+    position: fixed;
+    font-size: 2.5rem;
+    animation: candyFloat 6s ease-in-out infinite;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-candy:nth-child(1) {
+    top: 8%;
+    left: 8%;
+    animation-delay: 0s;
+}
+.floating-candy:nth-child(2) {
+    top: 15%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+.floating-candy:nth-child(3) {
+    bottom: 15%;
+    left: 15%;
+    animation-delay: 3s;
+}
+.floating-candy:nth-child(4) {
+    bottom: 10%;
+    right: 8%;
+    animation-delay: 4.5s;
+}
+
+/* ============================================
+   UTILIDADES
+   ============================================ */
+.bg-candy-gradient {
+    background: linear-gradient(135deg, #fde6f1 0%, #e3fdf5 100%);
+}
+
+.bg-candy-pink-light {
+    background-color: var(--bg-pink-light) !important;
+}
+
+.bg-candy-mint-light {
+    background-color: var(--bg-mint-light) !important;
+}
+
+.bg-candy-amber-light {
+    background-color: var(--bg-amber-light) !important;
+}
+
+.border-candy {
+    border-color: rgba(251, 182, 206, 0.3) !important;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .stat-number {
+        font-size: 2rem;
+    }
+
+    .pricing-card.popular {
+        transform: scale(1);
+    }
+
+    .pricing-card.popular:hover {
+        transform: scale(1) translateY(-10px);
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding-top: 120px;
+    }
+}
