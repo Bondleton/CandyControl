@@ -26,7 +26,7 @@
             <span>Dashboard</span>
         </a>
 
-        <a href="#" class="nav-item">
+        <a href="{{ route('pos.index') }}" class="nav-item {{ request()->routeIs('pos.index') ? 'active' : '' }}">
             <i class="fas fa-cash-register"></i>
             <span>Punto de Venta</span>
         </a>

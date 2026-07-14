@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 // Página de bienvenida (Landing Page)
 Route::get('/', function () {
     return view('welcome');
-})->name('welcome');  // ← ¡IMPORTANTE! Este nombre se usa en el botón
+})->name('welcome');
 
 // Dashboard protegido
 Route::get('/dashboard', function () {
@@ -21,4 +21,9 @@ Route::middleware('auth')->group(function () {
 });
 
 // Rutas de autenticación
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
+
+// Punto de Venta
+Route::get('/pos', function () {
+    return view('pos.index');
+})->middleware(['auth', 'verified'])->name('pos.index');
