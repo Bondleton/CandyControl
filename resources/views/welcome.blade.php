@@ -63,7 +63,7 @@
                         Gestiona tu Dulcería
                         <span
                             style="background: linear-gradient(45deg, var(--candy-pink), var(--candy-amber)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                            de Forma Inteligente
+                            de forma inteligente
                         </span>
                     </h1>
 
@@ -527,8 +527,8 @@
             <div class="text-center">
                 <p class="text-white small mb-0">
                     © 2024 CandyControl. Todos los derechos reservados.
-                    <i class="fas fa-heart mx-1" style="color: var(--candy-pink);"></i>
-                    Hecho con dulzura en México 🇲🇽
+                    {{-- <i class="fas fa-heart mx-1" style="color: var(--candy-pink);"></i>
+                    Hecho con dulzura en México 🇲🇽 --}}
                 </p>
             </div>
         </div>

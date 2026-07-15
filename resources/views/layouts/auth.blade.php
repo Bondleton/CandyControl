@@ -278,7 +278,7 @@
 
     <!-- Contenido Principal -->
     <div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
-        <div class="position-relative z-1 w-100" style="max-width: 460px;">
+        <div class="position-relative z-1 w-100" >
             @yield('content')
         </div>
     </div>

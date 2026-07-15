@@ -1,7 +1,7 @@
 @extends('layouts.dashboard')
 @section('title', 'Punto de Venta')
 @section('page-title', 'Punto de Venta')
-
+{{-- 
 @push('styles')
     <style>
         /* ============================================
@@ -395,7 +395,7 @@
             }
         }
     </style>
-@endpush
+@endpush --}}
 
 @section('content')
 
