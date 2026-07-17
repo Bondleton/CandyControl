@@ -6,20 +6,21 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('detalle_ventas', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('venta_id')->constrained('ventas')->onDelete('cascade');
+            $table->foreignId('producto_id')->constrained('productos')->onDelete('restrict');
+            $table->foreignId('lote_id')->nullable()->constrained('lotes')->onDelete('set null');
+            $table->integer('cantidad');
+            $table->decimal('precio_unitario', 12, 2);
+            $table->decimal('descuento', 12, 2)->default(0.00);
+            $table->decimal('subtotal', 12, 2);
+            $table->timestamp('created_at')->useCurrent();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('detalle_ventas');
