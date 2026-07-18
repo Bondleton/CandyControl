@@ -11,22 +11,17 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
-    /**
-     * Display the registration view.
-     */
     public function create(): View
     {
         return view('auth.register');
     }
 
-    /**
-     * Handle an incoming registration request.
-     */
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
@@ -35,47 +30,83 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'telefono' => ['nullable', 'string', 'max:20'],
             'puesto' => ['nullable', 'string', 'max:100'],
+            'avatar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
         ]);
 
-        // Crear sucursal automáticamente para el nuevo usuario
-        $sucursal = Sucursal::create([
-            'nombre' => 'Sucursal de ' . $request->name,
-            'codigo' => 'SUC-' . strtoupper(substr(md5(uniqid()), 0, 6)),
-            'email' => $request->email,
-            'encargado' => $request->name,
-            'es_central' => false,
-            'activo' => true,
-        ]);
+        try {
+            DB::beginTransaction();
 
-        // Crear el usuario
-        $user = User::create([
-            'sucursal_id' => $sucursal->id,
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'telefono' => $request->telefono,
-            'puesto' => $request->puesto ?? 'Dueño / Administrador',
-            'activo' => true,
-            'ultimo_acceso' => now(),
-        ]);
-
-        // Asignar rol de Administrador General al nuevo usuario
-        $rolAdmin = Role::where('slug', 'admin_general')->first();
-
-        if ($rolAdmin) {
-            $user->roles()->attach($rolAdmin->id, [
+            // Crear sucursal
+            $sucursal = Sucursal::create([
+                'nombre' => $request->puesto ?: 'Sucursal de ' . $request->name,
+                'codigo' => 'SUC-' . strtoupper(substr(md5(uniqid()), 0, 6)),
+                'email' => $request->email,
+                'telefono' => $request->telefono,
+                'encargado' => $request->name,
+                'es_central' => false,
                 'activo' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
             ]);
+
+            // Preparar datos del usuario
+            $userData = [
+                'sucursal_id' => $sucursal->id,
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+                'telefono' => $request->telefono,
+                'puesto' => $request->puesto ?? 'Dueño / Administrador',
+                'activo' => true,
+                'ultimo_acceso' => now(),
+            ];
+
+            // ⭐ GUARDAR AVATAR COMO BLOB ⭐
+            if ($request->hasFile('avatar') && $request->file('avatar')->isValid()) {
+                $archivo = $request->file('avatar');
+
+                $userData['avatar'] = file_get_contents($archivo->getRealPath());
+                $userData['avatar_tipo'] = $archivo->getMimeType();
+                $userData['avatar_tamano'] = $archivo->getSize();
+            }
+
+            // Crear usuario
+            $user = User::create($userData);
+
+            // dd(
+            //     DB::table('users')
+            //         ->where('id', $user->id)
+            //         ->first()
+            // );
+
+            // dd(
+            //     $user->avatar !== null,
+            //     strlen($user->avatar ?? ''),
+            //     $user->avatar_tipo,
+            //     $user->avatar_tamano
+            // );
+
+            // Asignar rol
+            $rolAdmin = Role::where('slug', 'admin_general')->first();
+            if ($rolAdmin) {
+                $user->roles()->attach($rolAdmin->id, [
+                    'activo' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            DB::commit();
+
+            event(new Registered($user));
+            Auth::login($user);
+
+            return redirect()->route('dashboard')
+                ->with('success', '¡Bienvenido a CandyControl, ' . $user->name . '! 🍬');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['error' => 'Error al crear la cuenta: ' . $e->getMessage()]);
         }
-
-        event(new Registered($user));
-
-        Auth::login($user);
-
-        // Redirigir al dashboard con mensaje de bienvenida
-        return redirect()->route('dashboard')
-            ->with('success', '¡Bienvenido a CandyControl, ' . $user->name . '! 🍬 Tu dulcería ha sido creada exitosamente.');
     }
 }
